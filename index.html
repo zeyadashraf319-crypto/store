@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5f1">
+<title>AVORA | ارتدِ حضورك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#202522;--olive:#66745a;--cream:#f7f5f1;--sand:#d9c9ad;--white:#fff;--gray:#777}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--dark);font-family:Cairo,sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.announcement{background:var(--dark);color:#fff;text-align:center;padding:8px 12px;font-size:11px;letter-spacing:1px}
+header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:var(--cream);position:sticky;top:0;z-index:10;border-bottom:1px solid #e8e4dc}
+.brand{font-size:28px;letter-spacing:4px;font-weight:900;color:var(--olive)}.brand span{color:var(--dark)}
+nav{display:flex;gap:30px;font-size:13px;font-weight:700}nav a{transition:.2s}nav a:hover{color:var(--olive)}
+.actions{display:flex;gap:10px}.action{width:42px;height:42px;border:1px solid #dedbd4;background:transparent;border-radius:50%;font-size:19px;position:relative}.bubble{position:absolute;top:-5px;left:-5px;background:var(--olive);color:white;border-radius:50%;font-size:10px;padding:2px 6px}
+.hero{width:100%;min-height:570px;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,rgba(25,32,27,.88),rgba(25,32,27,.44) 54%,rgba(25,32,27,.08)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1900&q=85') center 35%/cover}
+.hero-copy{color:white;width:min(560px,88%);margin-right:9%;position:relative}.mini{font-size:12px;letter-spacing:3px;color:#d9c9ad;font-weight:700}.hero h1{font-size:clamp(43px,7vw,79px);line-height:1.18;margin:18px 0;font-weight:900}.hero h1 em{font-style:normal;color:#d9c9ad}.hero p{max-width:410px;line-height:2.1;color:#e8e8e3;font-size:14px}.hero-link{display:inline-flex;gap:25px;align-items:center;background:#d9c9ad;color:#222;padding:13px 28px;margin-top:20px;font-size:13px;font-weight:800;transition:.25s}.hero-link:hover{background:#fff;transform:translateY(-3px)}
+.wrap{width:90%;max-width:1320px;margin:75px auto}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.heading small{color:var(--olive);font-weight:800;letter-spacing:2px}.heading h2{font-size:27px;margin:5px 0 0}.more{font-size:12px;font-weight:800;border-bottom:1px solid var(--olive);padding-bottom:5px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{height:210px;position:relative;overflow:hidden;background:#ddd}.category img{width:100%;height:100%;object-fit:cover;filter:brightness(.77);transition:.5s}.category:hover img{transform:scale(1.07);filter:brightness(.6)}.category b{position:absolute;right:18px;bottom:15px;color:white;font-size:19px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{min-width:0}.visual{height:345px;background:#eae7e0;position:relative;overflow:hidden}.visual img{height:100%;width:100%;object-fit:cover;transition:.5s}.product:hover .visual img{transform:scale(1.05)}.label{position:absolute;top:12px;right:12px;background:var(--olive);color:white;font-size:10px;padding:5px 12px}.heart{position:absolute;top:10px;left:10px;width:35px;height:35px;border:0;border-radius:50%;background:#ffffffdf;font-size:18px}.cart-add{position:absolute;bottom:12px;left:12px;width:43px;height:43px;border:0;background:white;color:#222;border-radius:50%;font-size:23px;box-shadow:0 3px 12px #0002}.cart-add:hover{background:var(--olive);color:white}.product h3{font-size:13px;margin:12px 0 4px}.price{font-size:14px;font-weight:900;color:var(--olive)}.was{font-size:11px;color:#999;text-decoration:line-through;margin-right:8px;font-weight:400}
+.story{display:grid;grid-template-columns:1fr 1fr;background:#e8e5dc;align-items:center}.story img{width:100%;height:390px;object-fit:cover}.story-copy{padding:35px 12%}.story-copy small{color:var(--olive);font-weight:800;letter-spacing:2px}.story-copy h2{font-size:31px;line-height:1.6;margin:10px 0}.story-copy p{font-size:13px;color:#666;line-height:2.1}.story-copy a{display:inline-block;margin-top:12px;border-bottom:1px solid var(--dark);font-size:13px;font-weight:800;padding-bottom:6px}
+footer{background:#202522;color:white;padding:45px 6%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-brand{font-size:25px;letter-spacing:4px;font-weight:900;color:#d9c9ad}footer p{font-size:12px;color:#b8bdb7}
+.overlay{position:fixed;inset:0;background:#0008;z-index:20;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,92%);background:#fff;padding:23px;overflow:auto}.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding-bottom:13px}.drawer-head h3{margin:0}.x{border:0;border-radius:50%;width:35px;height:35px;background:#f1f1f1}.line-item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #eee}.line-item img{width:65px;height:78px;object-fit:cover}.line-item section{flex:1}.line-item b{font-size:12px}.line-item small{display:block;color:var(--olive);margin-top:5px}.delete{border:0;background:none;font-size:20px;color:#888}.sum{display:flex;justify-content:space-between;font-weight:900;margin:22px 0}.order{width:100%;border:0;background:var(--olive);color:white;padding:13px;font-weight:800}.empty{text-align:center;padding:50px 0;color:#888}
+@media(max-width:850px){nav{display:none}.hero{min-height:500px;background-position:58% center}.category-grid{grid-template-columns:repeat(2,1fr)}.category{height:175px}.products{grid-template-columns:repeat(2,1fr)}.visual{height:290px}.story{grid-template-columns:1fr}.story img{height:270px}.story-copy{padding:28px 8%}}
+@media(max-width:480px){header{height:65px;padding:0 4%}.brand{font-size:23px}.hero{min-height:465px}.hero-copy{margin-right:6%}.hero p{font-size:13px}.wrap{width:92%;margin:50px auto}.heading h2{font-size:22px}.visual{height:225px}.category{height:140px}.category b{font-size:16px}.products{gap:14px}.product h3{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="announcement">توصيل لكل المحافظات • تسوّق مجموعتنا الجديدة الآن</div>
+<header>
+<a class="brand" href="#">AVORA<span>.</span></a>
+<nav><a href="#home">الرئيسية</a><a href="#collections">المجموعات</a><a href="#shop">تسوّق الآن</a><a href="#our-story">حكايتنا</a></nav>
+<div class="actions"><button class="action" onclick="showCart()" aria-label="السلة">♧<span class="bubble" id="qty">0</span></button><button class="action" onclick="document.getElementById('shop').scrollIntoView()" aria-label="تصفح">⌕</button></div>
+</header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><div class="mini">AVORA — EVERYDAY EDITION</div><h1>أناقة هادئة،<br><em>تترك أثراً.</em></h1><p>اكتشف قطعاً صُممت لترافق يومك؛ تفاصيل بسيطة، ألوان متوازنة، واختيارات تمنحك حضوراً مختلفاً دون تكلّف.</p><a class="hero-link" href="#shop">اكتشف التشكيلة <span>←</span></a></div></section>
+<section class="wrap" id="collections"><div class="heading"><div><small>اختَر وجهتك</small><h2>تشكيلات AVORA</h2></div><a class="more" href="#shop">تصفّح الكل</a></div>
+<div class="category-grid">
+<a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="إطلالات"><b>إطلالات كاملة</b></a>
+<a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="جاكيتات"><b>جاكيتات</b></a>
+<a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1516826957135-700dedea?auto=format&fit=crop&w=700&q=80" alt="قمصان"><b>قمصان</b></a>
+<a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" alt="بناطيل"><b>بناطيل</b></a>
+</div></section>
+<section class="wrap" id="shop"><div class="heading"><div><small>منتقاة بعناية</small><h2>قطع هذا الأسبوع</h2></div><a class="more" href="#shop">عرض المجموعة</a></div><div class="products" id="grid"></div></section>
+<section class="wrap story" id="our-story"><div class="story-copy"><small>فلسفة AVORA</small><h2>اختيارات أقل،<br>قيمة تدوم أكثر.</h2><p>نحب القطع التي يسهل تنسيقها وتمنحك مساحة لتعبّر عن نفسك. لذلك نختار تصاميم عملية بخطوط واضحة وتفاصيل تكمّل إطلالتك.</p><a href="#shop">اعرف مجموعتنا ←</a></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85" alt="مجموعة أزياء عصرية"></section>
+</main>
+<footer><div><div class="footer-brand">AVORA.</div><p>تفاصيل بسيطة. أسلوب يشبهك.</p></div><div><b>ابقَ على تواصل</b><p>Instagram · Facebook · WhatsApp</p></div><div><b>AVORA 2027</b><p>© جميع الحقوق محفوظة</p></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)hideCart()"><aside class="drawer"><div class="drawer-head"><h3>حقيبتك</h3><button class="x" onclick="hideCart()">✕</button></div><div id="items"></div><div class="sum"><span>الإجمالي</span><span id="total">0 ج.م</span></div><button class="order" onclick="sendOrder()">تابع الطلب عبر واتساب</button></aside></div>
+<script>
+const goods=[
+{n:"قميص كاجوال بخطوط ناعمة",p:690,old:820,t:"اختيارنا",i:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=850&q=85"},
+{n:"جاكيت يومي بتصميم كلاسيكي",p:1240,old:1490,t:"وصل حديثاً",i:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=850&q=85"},
+{n:"بنطال مستقيم بقصة مريحة",p:760,old:0,t:"الأكثر رواجاً",i:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=850&q=85"},
+{n:"إطلالة خفيفة بطابع عصري",p:980,old:1150,t:"كمية محدودة",i:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=850&q=85"}
+];
+let basket=[];
+function draw(){document.getElementById("grid").innerHTML=goods.map((g,i)=>`<article class="product"><div class="visual"><img src="${g.i}" alt="${g.n}" loading="lazy"><span class="label">${g.t}</span><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><button class="cart-add" onclick="add(${i})">＋</button></div><h3>${g.n}</h3><div class="price">${g.p} ج.م ${g.old?`<span class="was">${g.old} ج.م</span>`:""}</div></article>`).join("")}
+function add(i){basket.push(goods[i]);document.getElementById("qty").textContent=basket.length;drawCart()}
+function showCart(){document.getElementById("overlay").classList.add("show");drawCart()}
+function hideCart(){document.getElementById("overlay").classList.remove("show")}
+function removeOne(i){basket.splice(i,1);document.getElementById("qty").textContent=basket.length;drawCart()}
+function drawCart(){document.getElementById("items").innerHTML=basket.length?basket.map((g,i)=>`<div class="line-item"><img src="${g.i}" alt=""><section><b>${g.n}</b><small>${g.p} ج.م</small></section><button class="delete" onclick="removeOne(${i})">×</button></div>`).join(""):'<div class="empty">لم تضف أي قطعة بعد.</div>';document.getElementById("total").textContent=basket.reduce((s,g)=>s+g.p,0)+" ج.م"}
+function sendOrder(){if(!basket.length){alert("أضف قطعة إلى الحقيبة أولاً");return}let list=basket.map(g=>"- "+g.n+" : "+g.p+" جنيه").join("\n");let sum=basket.reduce((s,g)=>s+g.p,0);let msg="مرحباً AVORA، أرغب في طلب:\n"+list+"\nالإجمالي: "+sum+" جنيه\nالاسم:\nالعنوان:\nرقم الهاتف:";window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")}
+draw();drawCart();
+</script>
+</body>
+</html>
